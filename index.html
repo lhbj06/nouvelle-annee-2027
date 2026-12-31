@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bonne année, Amy ✦ 2027</title>
+    <style>
+        :root {
+            --ink: #321d2b;
+            --wine: #4b2037;
+            --rose: #f3b1b9;
+            --gold: #f1d39d;
+            --paper: #fbf4ec;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #f4e9df;
+            color: var(--ink);
+            font-family: Arial, sans-serif;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        :focus-visible {
+            outline: 3px solid #d2777d;
+            outline-offset: 4px;
+        }
+
+        .topbar {
+            max-width: 1440px;
+            margin: auto;
+            padding: 20px clamp(20px, 4vw, 60px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            letter-spacing: .08em;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .monogram {
+            display: grid;
+            place-items: center;
+            width: 33px;
+            height: 33px;
+            border-radius: 50%;
+            background: var(--wine);
+            color: #fff2e6;
+            font: italic 20px Georgia, serif;
+        }
+
+        .topnote,
+        .eyebrow,
+        .footline,
+        .section-label {
+            font-size: 10px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .topnote {
+            color: #805d69;
+            text-align: right;
+        }
+
+        main {
+            max-width: 1440px;
+            margin: auto;
+            padding: 0 clamp(12px, 3vw, 40px) 40px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            background: radial-gradient(circle at 75% 35%, #793d55 0, transparent 35%), linear-gradient(130deg, #301a30, #542239 62%, #381a30);
+            color: #fff5ea;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(241, 211, 157, .28);
+            border-radius: 16px;
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 20px;
+            padding: clamp(60px, 8vw, 110px) clamp(32px, 7vw, 100px) 44px;
+            min-height: 600px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 32px;
+            height: 1px;
+            background: currentColor;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            font: normal clamp(48px, 7vw, 108px)/.93 Georgia, serif;
+            letter-spacing: -.055em;
+            margin: 28px 0 24px;
+        }
+
+        h1 em {
+            color: var(--rose);
+            font-weight: normal;
+        }
+
+        .intro {
+            max-width: 380px;
+            color: #f4dfe0;
+            font: normal clamp(16px, 1.5vw, 19px)/1.65 Georgia, serif;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            padding: 15px 22px;
+            font: bold 12px Arial, sans-serif;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform .2s, background .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-light {
+            background: #f9e9df;
+            color: #4b2037;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff2e6;
+            border-color: rgba(255, 242, 230, .55);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, .1);
+        }
+
+        .art {
+            position: relative;
+            min-height: 410px;
+            display: grid;
+            place-items: center;
+        }
+
+        .orbit {
+            position: absolute;
+            width: min(92%, 410px);
+            aspect-ratio: 1;
+            border: 1px solid rgba(241, 211, 157, .55);
+            border-radius: 50%;
+            transform: rotate(-18deg);
+        }
+
+        .orbit::before {
+            content: "";
+            position: absolute;
+            inset: 16px;
+            border: 1px dashed rgba(241, 211, 157, .25);
+            border-radius: 50%;
+        }
+
+        .orbit::after {
+            content: "✦";
+            position: absolute;
+            top: 7%;
+            right: 11%;
+            color: var(--gold);
+            font-size: 24px;
+        }
+
+        .envelope {
+            position: relative;
+            width: min(76%, 330px);
+            aspect-ratio: 1.48;
+            background: #f7e1d4;
+            border-radius: 9px;
+            overflow: hidden;
+            transform: rotate(-8deg);
+            box-shadow: 0 26px 60px rgba(20, 5, 20, .32);
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #e9bcb0;
+            clip-path: polygon(0 0, 50% 57%, 100% 0);
+        }
+
+        .envelope::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #fbe9dc;
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+        }
+
+        .seal {
+            position: absolute;
+            z-index: 1;
+            left: 50%;
+            top: 53%;
+            transform: translate(-50%, -50%);
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #a24c60;
+            color: #fce8de;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            box-shadow: 0 3px 8px #8e5261;
+        }
+
+        .spark {
+            position: absolute;
+            color: var(--gold);
+            font-size: 28px;
+        }
+
+        .spark.one {
+            left: 10%;
+            top: 18%;
+        }
+
+        .spark.two {
+            right: 7%;
+            bottom: 17%;
+            font-size: 18px;
+        }
+
+        .spark.three {
+            left: 16%;
+            bottom: 18%;
+            font-size: 14px;
+        }
+
+        .art-note {
+            position: absolute;
+            right: 1%;
+            bottom: 6%;
+            background: #f9e7db;
+            color: #6d3548;
+            border-radius: 999px;
+            padding: 10px 15px;
+            font: italic 15px Georgia, serif;
+            transform: rotate(5deg);
+            box-shadow: 0 8px 18px #2a172833;
+        }
+
+        .footline {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            color: #e4bec0;
+            padding: 0 clamp(32px, 7vw, 100px) 32px;
+            gap: 20px;
+        }
+
+        .letter-section {
+            padding: clamp(75px, 10vw, 140px) clamp(16px, 6vw, 90px);
+        }
+
+        .section-label {
+            color: #a25e6d;
+            margin-bottom: 25px;
+        }
+
+        .letter-grid {
+            display: grid;
+            grid-template-columns: .75fr 1.25fr;
+            gap: clamp(30px, 7vw, 100px);
+            align-items: start;
+        }
+
+        h2 {
+            font: normal clamp(42px, 5vw, 70px)/1.02 Georgia, serif;
+            letter-spacing: -.045em;
+        }
+
+        h2 em {
+            color: #ad6574;
+            font-weight: normal;
+        }
+
+        .side-copy {
+            color: #856b73;
+            line-height: 1.7;
+            max-width: 240px;
+            font-size: 14px;
+        }
+
+        .letter {
+            position: relative;
+            background: var(--paper);
+            border: 1px solid #ead8cc;
+            padding: clamp(35px, 5vw, 70px);
+            box-shadow: 0 18px 45px #633d4220;
+        }
+
+        .letter::before {
+            content: "✦";
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            color: #c17c83;
+            font-size: 22px;
+        }
+
+        .letter-date {
+            color: #a25e6d;
+            font: bold 10px Arial, sans-serif;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            margin-bottom: 36px;
+        }
+
+        .letter h3 {
+            font: italic 34px Georgia, serif;
+            color: #8d4a5c;
+            margin-bottom: 24px;
+        }
+
+        .letter p {
+            font: 17px/1.8 Georgia, serif;
+            color: #503b42;
+        }
+
+        .signature {
+            margin-top: 32px;
+            color: #a55e6d;
+            font: italic 24px Georgia, serif;
+        }
+
+        .wishes {
+            padding: 0 clamp(16px, 6vw, 90px) clamp(70px, 9vw, 120px);
+        }
+
+        .wishes-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            border-bottom: 1px solid #d9c2ba;
+            margin-bottom: 28px;
+        }
+
+        .wishes-head h2 {
+            font-size: clamp(38px, 4vw, 58px);
+            margin-bottom: 24px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            min-height: 205px;
+            padding: 28px;
+            border-radius: 16px;
+            background: #ead4ce;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:nth-child(2) {
+            background: #e2c2c1;
+        }
+
+        .card:nth-child(3) {
+            background: #dec5d0;
+        }
+
+        .card span {
+            color: #a45b6a;
+            font-size: 22px;
+        }
+
+        .card h3 {
+            font: normal 26px Georgia, serif;
+            margin: 10px 0;
+        }
+
+        .card p {
+            color: #6c5059;
+            line-height: 1.5;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .closing {
+            text-align: center;
+            border-radius: 20px;
+            padding: 65px 24px;
+            background: #53283d;
+            color: #fcece2;
+        }
+
+        .closing p {
+            margin: 0;
+            font: italic clamp(28px, 4vw, 46px) Georgia, serif;
+        }
+
+        .closing small {
+            display: block;
+            margin-top: 20px;
+            color: #e9bcc0;
+            letter-spacing: .18em;
+            font-size: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px;
+            color: #947680;
+            font-size: 11px;
+            letter-spacing: .12em;
+        }
+
+        #confetti {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .piece {
+            position: absolute;
+            left: 50%;
+            top: 45%;
+            width: 8px;
+            height: 12px;
+            background: var(--c);
+            border-radius: 2px;
+            animation: burst 1.7s ease-out forwards;
+        }
+
+        @keyframes burst {
+            to {
+                transform: translate(var(--x), var(--y)) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width:760px) {
+            .topnote {
+                font-size: 9px;
+            }
+
+            .hero-inner {
+                grid-template-columns: 1fr;
+                padding-top: 65px;
+            }
+
+            .art {
+                min-height: 320px;
+            }
+
+            .orbit {
+                width: 300px;
+                max-width: 90%;
+            }
+
+            .envelope {
+                width: min(65%, 260px);
+            }
+
+            .letter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                min-height: 160px;
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+.gate>summary{display:block;list-style:none;cursor:pointer;background:radial-gradient(circle at center,#70445b,#321d2b);color:#fbf4ec}
+.gate>summary::-webkit-details-marker{display:none}.gate-cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}
+.gate-eyebrow,.gate-hint{font:700 11px Arial;letter-spacing:.18em;text-transform:uppercase;color:#f1d39d}.gate-hint{margin-top:32px}.gate-title{font:normal clamp(38px,6vw,72px)/1.05 Georgia;margin:20px 0 30px}
+.gate-mail{position:relative;display:grid;place-items:center;width:min(78vw,340px);aspect-ratio:1.6;background:#fbf4ec;transform:rotate(-3deg);box-shadow:0 25px 50px #170c1699;overflow:hidden}
+.gate-mail:before{content:"";position:absolute;inset:0;background:#ead1c6;clip-path:polygon(0 0,100% 0,50% 60%)}
+.gate-seal{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#a04f68;color:#fbf4ec;font:24px Georgia}
+.gate-close{display:none}.gate[open]>summary{padding:12px;text-align:center;background:#4b2037}.gate[open] .gate-cover,.gate[open] .hero{display:none}.gate[open] .gate-close{display:inline}
+.souvenirs{max-width:1440px;margin:auto;padding:70px clamp(20px,5vw,72px)}.souvenirs h2{font:normal clamp(34px,4vw,54px) Georgia;margin:0 0 32px}.souvenirs em{color:#a04f68}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.photos figure{margin:0;padding:12px 12px 22px;background:#fbf4ec;box-shadow:0 12px 30px #321d2b1c}
+.photos img{display:block;width:100%;height:clamp(240px,30vw,380px);object-fit:contain;background:#ecddd7}.photos figcaption{padding:20px 8px 0;font:italic 20px/1.4 Georgia;color:#4b2037}
+@media(max-width:700px){.photos{grid-template-columns:1fr}.photos img{height:auto;max-height:500px}}
+    </style>
+</head>
+
+<body>
+<details class="gate">
+<summary><span class="gate-cover"><span class="gate-eyebrow">Pour Amy · 2027</span><span class="gate-title">Une lettre<br>pour toi.</span>
+<span class="gate-mail" aria-hidden="true"><span class="gate-seal">♥</span></span>
+<span class="gate-hint">Appuie sur la lettre pour l'ouvrir</span></span><span class="gate-close">Refermer la lettre</span></summary>
+
+    <header class="topbar">
+        <div class="brand"><span class="monogram">A</span></div>
+        
+    </header>
+    <main>
+        <section class="hero" aria-labelledby="titre">
+            <div class="hero-inner">
+                <div>
+                    <p class="eyebrow">Une nouvelle année, une jolie histoire</p>
+                    <h1 id="titre">Bonne année,<br><em>Amy.</em></h1>
+                    <p class="intro">Une nouvelle année commence… et j'avais envie de t'offrir un petit coin du monde,
+                        juste pour toi.</p>
+                    <div class="actions">
+                        <a class="btn btn-light" href="#lettre">Ouvrir ta lettre <span aria-hidden="true">↘</span></a>
+                        <button class="btn btn-outline" id="celebrate" type="button">Faire pétiller <span
+                                aria-hidden="true">✦</span></button>
+                    </div>
+                </div>
+                <div class="art" aria-hidden="true">
+                    <div class="orbit"></div>
+                    <div class="envelope"><span class="seal">♥</span></div>
+                    <span class="spark one">✦</span><span class="spark two">✦</span><span class="spark three">✧</span>
+                    <div class="art-note">rien que pour toi</div>
+                </div>
+            </div>
+            <div class="footline"><span>Fait avec ♥ pour toi</span><span>2026 &nbsp; → &nbsp; 2027</span></div>
+        </section>
+        <section class="letter-section" id="lettre" aria-labelledby="titre-lettre">
+            <p class="section-label">01 / Une nouvelle page</p>
+            <div class="letter-grid">
+                <div>
+                    <h2 id="titre-lettre">À toi,<br><em>mon plus beau vœu.</em></h2>
+                </div>
+                <article class="letter">
+                    <div class="letter-date">Pour toi · 2027</div>
+                    <h3>Ma chère Amy,</h3>
+                    <p>En cette nouvelle année, je te souhaite des journées douces, des fous rires inattendus et des
+                        rêves qui prennent leur envol.</p>
+                    <p>Merci d'être toi. Ta présence rend les jours ordinaires plus beaux, et j'ai hâte de découvrir
+                        tout ce que 2027 nous réserve.</p>
+                    <p>Pour cette année, je nous souhaite du temps ensemble, des petits moments à chérir et mille
+                        raisons de sourire. Peu importe où elle nous mène, je suis heureux de la commencer avec toi.</p>
+<p>Même si nous sommes loin l'un de l'autre, tu seras la première personne à qui je penserai pour le Nouvel An. Et c'est le dernier Nouvel An que nous passons séparés.</p>
+                    <p>Bonne année, mon amour. ♥</p>
+                    <div class="signature">Avec tout mon amour,<br>Ton amoureux</div>
+                </article>
+            </div>
+        </section>
+<section class="souvenirs" aria-labelledby="souvenirs-titre">
+<p class="section-label">02 / Quelques souvenirs</p><h2 id="souvenirs-titre">Nos instants, <em>tout près.</em></h2>
+<div class="photos">
+<figure><img src="Snapchat-483634442.jpg" alt="Un souvenir de nous deux"><figcaption>Dans tes bras, le monde ralentit.</figcaption></figure>
+<figure><img src="Snapchat-1167434970.jpg" alt="Un autre instant ensemble"><figcaption>À deux, même le temps devient doux.</figcaption></figure>
+<figure><img src="Snapchat-1370959054.jpg" alt="Un sourire partagé"><figcaption>Un instant de nous, à garder tout près.</figcaption></figure>
+</div></section>
+<section class="closing">
+            <p>À une année de plus à tes côtés.</p>
+        </section>
+    </main>
+    
+    <div id="confetti" aria-hidden="true"></div>
+    <script>
+        const layer = document.getElementById('confetti');
+        document.getElementById('celebrate').addEventListener('click', () => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; for (let i = 0; i < 28; i++) { const piece = document.createElement('span'); const angle = Math.random() * Math.PI * 2; const distance = 120 + Math.random() * 260; piece.className = 'piece'; piece.style.setProperty('--x', Math.cos(angle) * distance + 'px'); piece.style.setProperty('--y', Math.sin(angle) * distance + 100 + 'px'); piece.style.setProperty('--c', ['#f3b1b9', '#f1d39d', '#fff4e7', '#c8758c'][i % 4]); layer.appendChild(piece); setTimeout(() => piece.remove(), 1800); } });
+    </script>
+</details>
+</body>
+
+</html>
